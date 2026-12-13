@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Framelet">
+  <rect fill="#f6f2e9" width="48" height="48" rx="11"/>
+  <g transform="translate(7.5 8)">
+    <path fill="#bc4e2b" d="M1 4h14v15H1zM1 21h14v7H1zM17 4l15-3v30l-15-3z"/>
+    <path fill="#fffdf6" d="m20.5 11 7.5 5-7.5 5z"/>
+  </g>
+</svg>

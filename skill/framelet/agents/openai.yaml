@@ -1,0 +1,7 @@
+interface:
+  display_name: "片语 Framelet"
+  short_description: "用两套相册模板，把本地照片和短视频剪成有配乐的年度影片"
+  default_prompt: "用 $framelet 把我选的照片剪成 52 秒《我们的 2026》，保留可编辑工程并导出 MP4。"
+  icon_small: "./assets/mark.svg"
+  icon_large: "./assets/mark.svg"
+  brand_color: "#BC4E2B"

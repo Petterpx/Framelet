@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>片语 Framelet · 离线剪辑室</title>
+<style>/* STUDIO:CSS */</style>
+</head>
+<body>
+<svg id="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19a1 1 0 0 0 1 1h14a2 2 0 0 0 2-1.5L22 11H6z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 21h16a1 1 0 0 0 1-1V8l-5-5H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1ZM8 21v-7h8v7M8 3v5h7V3"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.8 4.7a1.7 1.7 0 0 1 2.5-1.5l12.1 7.3a1.7 1.7 0 0 1 0 3L8.3 20.8a1.7 1.7 0 0 1-2.5-1.5Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="i-first" viewBox="0 0 24 24"><path d="M4.5 5v14M19 5 8 12l11 7z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="15" rx="2"/><path d="M2 7v12a2 2 0 0 0 2 2h12m-11-7 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="7" r="1"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M6 4v16m-3-3 3 3 3-3M11 5h10M11 10h7M11 15h4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4.5M12 17h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 8 3v6q0 7-8 11-8-4-8-11V5c3 0 6-1 8-3Z"/><path d="m8.5 11.5 2.5 2.4 4.5-4.7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="m8 10 8-5M8 14l8 5"/><circle cx="5.5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 1.5 6"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><path d="M4 7h15l-4-4M20 17H5l4 4"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-3v13M9 10l11-3"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="17" cy="16.5" rx="3" ry="2.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+ <div class="wordmark"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path fill="#bd502e" d="M1 4h14v15H1zM1 21h14v7H1zM17 4l15-3v30l-15-3z"/><path fill="#fbfaf6" d="m20.5 11 7.5 5-7.5 5z"/></svg><strong>片语</strong><span>Framelet</span></div>
+ <span class="sep"></span>
+ <div class="project"><input id="name" aria-label="工程名与封面标题" maxlength="28" autocomplete="off" value="山海来信" size="7" spellcheck="false"><button id="editName" class="icon" title="编辑工程名与封面标题" data-icon="edit"></button><span id="demoTag">示例</span></div>
+ <nav class="actions"><button id="share" class="flat" data-icon="share" title="分享干净的工具，不带当前素材"><span>分享工具</span></button><span class="sep"></span><button id="open" class="flat" data-icon="folder" title="打开 .framelet 工程"><span>打开工程</span></button><button id="save" class="flat" data-icon="save" title="保存可编辑工程，包含素材"><span>保存工程</span></button><button id="export" class="primary" data-icon="export">导出影片</button></nav>
+</div></header>
+<main class="wrap">
+ <div class="editor">
+  <section id="player" aria-label="影片预览">
+   <div class="screen" id="screen"><canvas id="stage" width="1280" height="720" aria-label="点击播放或暂停影片">浏览器不支持 Canvas</canvas><span id="screenTag" hidden>封面预览</span><div id="loading">正在打开示例相册…</div></div>
+   <div class="transport">
+    <button id="start" class="icon" data-icon="first" title="从头开始"></button>
+    <button id="play" class="icon" data-icon="play" title="播放（空格）"></button>
+    <span id="elapsed" class="time">00:00</span>
+    <div class="seek"><div id="ticks" aria-hidden="true"></div><input id="progress" type="range" value="0" min="0" max="1800" step="1" aria-label="预览时间轴"></div>
+    <span id="duration" class="time">01:12</span>
+    <button id="mute" class="icon" data-icon="sound" title="预览静音"></button>
+    <button id="full" class="icon" data-icon="full" title="全屏预览"></button>
+   </div>
+   <div id="chapters" aria-label="跳到章节"></div>
+  </section>
+  <section id="bin" aria-label="素材">
+   <div class="heading"><h2>素材 <small id="count"></small></h2><div class="tools">
+    <button id="arrange" class="flat" data-icon="photos" title="展开所有素材，按段落编排">编排</button>
+    <button id="sort" class="flat" data-icon="sort" title="按拍摄日期从早到晚排序">按日期</button>
+    <button id="add" class="tint" data-icon="add">换成我的素材</button>
+    <span class="sep"></span>
+    <button class="icon small" id="back" data-icon="left" title="向左滚动素材"></button><button class="icon small" id="next" data-icon="right" title="向右滚动素材"></button>
+   </div></div>
+   <div id="strip" aria-label="拖动调整顺序，点按编辑画面"></div>
+   <div class="hintline"><span id="orderNote"></span><button id="resetMedia" class="text" data-icon="switch">整组替换</button></div>
+  </section>
+ </div>
+ <aside>
+  <section id="templates"><div class="heading"><h2>剪辑模板</h2><span id="specs"></span></div>
+   <div id="cards">
+    <button class="choice" id="story" data-id="story"><span class="poster"><canvas width="384" height="216"></canvas><span class="check" data-icon="check"></span></span><span class="cardname">只留一张 <small>72 秒</small></span></button>
+    <button class="choice" id="album" data-id="album"><span class="poster"><canvas width="384" height="216"></canvas><span class="check" data-icon="check"></span></span><span class="cardname">我们的 2026 <small>52 秒</small></span></button>
+   </div>
+  </section>
+  <div id="tabs" aria-label="编辑选项">
+    <button data-tab="words" aria-pressed="true">文案</button>
+    <button data-tab="picture">画面</button>
+    <button data-tab="music">配乐</button>
+  </div>
+  <section id="panel" aria-label="编辑参数"></section>
+ </aside>
+</main>
+<footer class="wrap"><span data-icon="shield">本机剪辑，素材不上传</span><div class="tools">
+ <button id="example" class="flat" data-icon="return">恢复示例</button>
+ <button id="poster" class="flat" data-icon="photos">预览封面</button>
+ <button id="help" class="flat" data-icon="help">使用说明</button>
+</div></footer>
+<div id="drop" hidden>松开以加入素材</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="heading"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-icon="cross" title="关闭"></button></div>
+ <div id="content"></div><div id="buttons"></div>
+</dialog>
+<input id="mediaInput" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.bmp,.heic,.heif,.mp4,.webm,.mov,.m4v" multiple hidden>
+<input id="projectInput" type="file" accept=".framelet" hidden>
+<input id="audioInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.aac,.ogg" hidden>
+<noscript>请在支持 JavaScript 的桌面浏览器里打开片语。</noscript>
+<script>/* STUDIO:CODE */</script>
+</body>
+</html>
